@@ -24,7 +24,7 @@ class RecorderController:
 
     def audio_stream_worker(self):
         AUDIO_SR = 16000
-        CHUNK_DURATION = 5
+        CHUNK_DURATION = 5  # 设置为5秒，与前端保持一致
         AUDIO_FRAME_COUNT = AUDIO_SR * CHUNK_DURATION
         idx = 0
         current_audio = []
@@ -101,7 +101,7 @@ class RecorderController:
         self.exit_flag.set()
         for t in self.recording_threads:
             t.join()
-        print("✅ 所有线程结束")
+        print("所有线程结束")
         return str(self.output_dir)
     def get_summary(self) -> str:
         """把全部 transcript 拼成一段；把全部 emotion 拼成一段"""
@@ -123,7 +123,6 @@ class RecorderController:
             t.get("transcript", "").strip() for t in transcripts if t.get("transcript", "").strip()
         )
 
-        # 3. 汇总所有情绪（dict → "key:val"）
         emotion_items = []
         for a in analyses:
             emo = a.get("audio_analysis", {})
@@ -135,6 +134,6 @@ class RecorderController:
         emotion_summary = "；".join(emotion_items) if emotion_items else "无"
 
     # 4. 返回两段式摘要
-        return f"🎙️ {full_text}\n情绪：{emotion_summary}"
+        return f"语音内容: {full_text}\n情绪分析: {emotion_summary}"
 
 

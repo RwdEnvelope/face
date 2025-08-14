@@ -39,10 +39,10 @@ def start_av_recording() -> str:
     global global_av_controller
     global_av_controller = AVController()
     global_av_controller.start()
-    return "🎙️🎥 正在采集音视频..."
+    return "正在采集音视频..."
 
 def stop_av_recording() -> dict:
-    print("🟥 stop_record 节点被触发")
+    print("stop_record 节点被触发")
     """停止音视频采集并返回分析结果摘要"""
     global global_av_controller
     if global_av_controller:

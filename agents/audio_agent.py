@@ -21,7 +21,7 @@ def extract_json(text: str) -> str:
     return text[text.find("{"):]
 
 class AudioAnalysisAgent:
-    def __init__(self, model: str = "qwen-audio-turbo"):
+    def __init__(self, model: str = "qwen-audio-turbo-1204"):
         self.model = model
 
     def __call__(self, state: Dict[str, Any]) -> Dict[str, Any]:

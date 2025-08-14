@@ -36,7 +36,7 @@ class VideoController:
                 out.write(f)
             out.release()
             self.video_queue.put(str(video_path))
-            print(f"🎬 保存视频段 {idx}: {video_path}")
+            print(f"保存视频段 {idx}: {video_path}")
 
         print("[视频线程] 启动")
         while cap.isOpened():
@@ -45,7 +45,7 @@ class VideoController:
                 break
 
             frame_buffer.append(frame)
-            cv2.imshow("🎥", frame)
+            cv2.imshow("", frame)
 
             # ✅ 每一帧都判断是否被终止
             if self.exit_flag.is_set():
@@ -108,7 +108,7 @@ class VideoController:
         self.exit_flag.set()
         for t in self.video_threads:
             t.join()
-        print("✅ 视频录制和分析结束")
+        print("视频录制和分析结束")
         return str(self.output_dir)
     
     def get_summary(self) -> str:
@@ -123,7 +123,7 @@ class VideoController:
         for d in data:
             summary = d["video_analysis"].get("video_analysis", "无表情分析")
             video_path = d.get("video_path", "")
-            summary_lines.append(f"🎥 {video_path}: {summary}")
+            summary_lines.append(f"{video_path}: {summary}")
 
         return "\n".join(summary_lines)
 
